@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Medical Record Form')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: header}"></nav>
+
+<div class="container py-5">
+    <div class="card border-0 shadow-lg rounded-4 p-4 max-w-3xl mx-auto">
+
+        <div class="text-center mb-4 pb-3 border-bottom">
+            <div class="p-3 bg-teal-600 text-white rounded-3 d-inline-flex justify-content-center align-items-center mb-2" style="width: 50px; height: 50px;">
+                <i class="fa-solid fa-file-waveform fs-4"></i>
+            </div>
+            <h3 class="font-black font-heading text-dark m-0" th:text="${medicalRecord.id != null ? 'Edit Medical Record' : 'Add New Medical Record'}">Add New Medical Record</h3>
+            <p class="text-muted text-xs mt-1 mb-0" th:text="${'Patient: ' + patient.fullName + ' (' + patient.patientCode + ')'}">Patient Record Details</p>
+        </div>
+
+        <form th:action="${medicalRecord.id != null ? '/medical-records/update/' + medicalRecord.id : '/medical-records/save'}" method="post" th:object="${medicalRecord}" class="space-y-4">
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label text-xs font-bold text-uppercase">Visit Type *</label>
+                    <select th:field="*{visitType}" class="form-select rounded-3 text-xs" required>
+                        <option value="Consultation">Consultation</option>
+                        <option value="Emergency Intake">Emergency Intake</option>
+                        <option value="Routine Checkup">Routine Checkup</option>
+                        <option value="Follow-up">Follow-up</option>
+                        <option value="Lab Test">Lab Test</option>
+                        <option value="Inpatient Stay">Inpatient Stay</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label text-xs font-bold text-uppercase">Attending Doctor</label>
+                    <select th:field="*{doctor.id}" class="form-select rounded-3 text-xs">
+                        <option value="">-- Select Doctor (Optional) --</option>
+                        <option th:each="doc : ${doctors}" th:value="${doc.id}" th:text="${doc.fullName + ' (' + doc.specialization + ')'}">Dr. Arun</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-xs font-bold text-uppercase">Clinical Diagnosis *</label>
+                <input type="text" th:field="*{diagnosis}" class="form-control rounded-3 text-xs" required placeholder="e.g. Type 2 Diabetes Mellitus, Essential Hypertension, Acute Bronchitis" />
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label text-xs font-bold text-uppercase">Symptoms Reported</label>
+                    <textarea th:field="*{symptoms}" class="form-control rounded-3 text-xs" rows="3" placeholder="e.g. Fever, persistent cough, fatigue, shortness of breath..."></textarea>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label text-xs font-bold text-uppercase">Treatment & Management Plan</label>
+                    <textarea th:field="*{treatment}" class="form-control rounded-3 text-xs" rows="3" placeholder="e.g. Oral hydration, nebulization twice daily, bed rest..."></textarea>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label text-xs font-bold text-uppercase">Prescribed Medications</label>
+                    <textarea th:field="*{prescribedMedications}" class="form-control rounded-3 text-xs" rows="3" placeholder="e.g. Amoxicillin 500mg TDS x 5 days, Paracetamol 650mg BD..."></textarea>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label text-xs font-bold text-uppercase">Laboratory & Diagnostic Reports</label>
+                    <textarea th:field="*{labReports}" class="form-control rounded-3 text-xs" rows="3" placeholder="e.g. Chest X-Ray clear, HbA1c 6.8%, Blood Pressure 125/82..."></textarea>
+                </div>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label text-xs font-bold text-uppercase">Known Allergies / Reactions</label>
+                    <input type="text" th:field="*{allergies}" class="form-control rounded-3 text-xs" placeholder="e.g. Penicillin, Dust, Sulfa drugs, None" />
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label text-xs font-bold text-uppercase">Physician / Clinical Notes</label>
+                    <textarea th:field="*{doctorNotes}" class="form-control rounded-3 text-xs" rows="2" placeholder="e.g. Patient advised to return in 2 weeks for follow-up evaluation."></textarea>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                <a href="/medical-records" class="btn btn-light font-bold text-xs"><i class="fa-solid fa-arrow-left me-1"></i> Cancel</a>
+
+                <button type="submit" class="btn btn-teal-600 bg-teal-600 text-white font-black text-xs px-4 py-2 rounded-3 shadow">
+                    <i class="fa-solid fa-floppy-disk me-1"></i> Save Medical Record
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

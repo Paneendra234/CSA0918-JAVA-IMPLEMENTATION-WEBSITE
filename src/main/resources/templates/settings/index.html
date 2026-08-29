@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Settings')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: header}"></nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-3 col-lg-2 px-0">
+            <div th:replace="~{fragments/layout :: sidebar('settings')}"></div>
+        </div>
+
+        <main class="col-md-9 col-lg-10 p-4">
+            
+            <div class="p-4 rounded-4 bg-dark text-white mb-4 shadow-sm">
+                <h2 class="font-black font-heading m-0"><i class="fa-solid fa-sliders text-primary me-2"></i> System Configurations</h2>
+                <p class="text-secondary text-xs mt-1 mb-0">Hospital branding metadata, queue weights, and system parameters.</p>
+            </div>
+
+            <div class="card border-0 shadow-sm rounded-4 p-4 max-w-2xl">
+                <h5 class="font-bold font-heading text-dark mb-3">Facility Preferences</h5>
+                <form class="space-y-3 text-xs">
+                    <div class="mb-3">
+                        <label class="form-label font-bold text-uppercase">Hospital Facility Name</label>
+                        <input type="text" class="form-control rounded-3 text-xs" value="MedFlow Medical Center & Trauma Care" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label font-bold text-uppercase">Emergency Hotline Phone</label>
+                        <input type="text" class="form-control rounded-3 text-xs text-danger font-bold" value="+1 (800) 999-MEDFLOW" />
+                    </div>
+
+                    <button type="button" onclick="alert('Settings updated successfully!')" class="btn btn-primary btn-sm font-extrabold rounded-3 px-4 shadow">Save Settings</button>
+                </form>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+</body>
+</html>

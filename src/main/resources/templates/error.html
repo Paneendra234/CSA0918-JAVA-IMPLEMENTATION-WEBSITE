@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Application Notice')}"></head>
+<body class="bg-slate-100">
+
+<nav th:replace="~{fragments/layout :: header}"></nav>
+
+<div class="container py-5 text-center">
+    <div class="card border-0 shadow-lg rounded-4 p-5 max-w-xl mx-auto">
+        <i class="fa-solid fa-triangle-exclamation text-danger display-1 mb-3"></i>
+        <h3 class="font-black font-heading text-dark" th:text="${errorTitle != null ? errorTitle : 'Application Exception'}">Application Notice</h3>
+        <p class="text-muted text-sm mb-4" th:text="${errorMessage != null ? errorMessage : 'An unexpected operation occurred. Please return to dashboard.'}">Notice message</p>
+        <div>
+            <a href="/dashboard" class="btn btn-primary font-bold px-4 rounded-3 shadow">Return to Dashboard</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

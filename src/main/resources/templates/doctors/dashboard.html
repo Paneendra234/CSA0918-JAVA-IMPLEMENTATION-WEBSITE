@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Doctor Dashboard')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: header}"></nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-3 col-lg-2 px-0">
+            <div th:replace="~{fragments/layout :: sidebar('dashboard')}"></div>
+        </div>
+
+        <main class="col-md-9 col-lg-10 p-4">
+            
+            <!-- Doctor Header Banner -->
+            <div class="p-4 rounded-4 bg-success text-white mb-4 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="badge bg-white text-success rounded-pill px-3 py-1 text-xs font-bold mb-2">
+                            <i class="fa-solid fa-user-doctor me-1"></i> Physician Room Workspace
+                        </span>
+                        <h2 class="font-black font-heading m-0" th:text="${doctor.fullName}">Dr. Arun Kumar</h2>
+                        <p class="text-white text-opacity-80 text-xs mt-1 mb-0" th:text="${doctor.specialization} + ' | ' + ${doctor.department.name} + ' | ' + ${doctor.roomNumber}">Spec</p>
+                    </div>
+
+                    <form th:action="@{'/tokens/call/' + ${doctor.department.id}}" method="post">
+                        <input type="hidden" name="doctorId" th:value="${doctor.id}" />
+                        <button type="submit" class="btn btn-light text-success font-black rounded-3 px-4 shadow-sm">
+                            <i class="fa-solid fa-bell me-2"></i> Call Next Token
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Spotlight Room Patient -->
+            <div th:if="${inConsult != null}" class="card border-primary border-2 shadow-lg rounded-4 p-4 mb-4 bg-primary bg-opacity-10">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="badge bg-primary text-white font-bold text-xs uppercase">ACTIVE CONSULTATION IN ROOM</span>
+                        <h3 class="font-black font-heading text-dark mt-2 mb-1" th:text="'Token ' + ${inConsult.tokenNumber} + ' — ' + ${inConsult.patient.fullName}">Token</h3>
+                        <p class="text-muted text-xs mb-0" th:text="'Priority: ' + ${inConsult.priority} + ' | Visit: ' + ${inConsult.visitType}">Type</p>
+                    </div>
+
+                    <a th:href="@{'/doctor/consultation/' + ${inConsult.id}}" class="btn btn-primary font-black rounded-3 px-4 shadow">
+                        <i class="fa-solid fa-stethoscope me-1"></i> Open Consultation Notes
+                    </a>
+                </div>
+            </div>
+
+            <!-- Waiting Department Queue Table -->
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="font-bold font-heading m-0"><i class="fa-solid fa-list-ol text-success me-2"></i> Department Waiting Queue</h5>
+                    <span class="text-xs text-muted">Prioritized Live Queue</span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover text-xs align-middle">
+                        <thead class="table-light font-bold text-uppercase">
+                            <tr>
+                                <th>Token #</th>
+                                <th>Patient Name</th>
+                                <th>Visit Type</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Est. Wait</th>
+                                <th class="text-end">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="t : ${waitingQueue}">
+                                <td class="fw-bold text-primary fs-6" th:text="${t.tokenNumber}">G025</td>
+                                <td class="fw-bold text-dark" th:text="${t.patient.fullName}">Patient</td>
+                                <td th:text="${t.visitType}">Consultation</td>
+                                <td><span class="badge badge-high" th:text="${t.priority}">Normal</span></td>
+                                <td><span class="badge badge-waiting" th:text="${t.status}">WAITING</span></td>
+                                <td class="text-warning font-bold" th:text="${t.estimatedWaitMinutes} + ' min'">15 min</td>
+                                <td class="text-end">
+                                    <a th:href="@{'/doctor/consultation/' + ${t.id}}" class="btn btn-primary btn-sm rounded-3 font-bold">Start Consult</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+</body>
+</html>

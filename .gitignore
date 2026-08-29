@@ -1,0 +1,8 @@
+/target/
+/.maven/
+/*.zip
+*.log
+.DS_Store
+.idea/
+.vscode/
+*.class

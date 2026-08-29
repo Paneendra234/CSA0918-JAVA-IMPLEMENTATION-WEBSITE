@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Doctor Consultation')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: header}"></nav>
+
+<div class="container py-5">
+    <div class="card border-0 shadow-lg rounded-4 p-4">
+        
+        <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+            <h3 class="font-black font-heading text-dark m-0"><i class="fa-solid fa-stethoscope text-primary me-2"></i> Clinical Consultation Workspace</h3>
+            <span class="badge bg-primary fs-6 px-3 py-2" th:text="'Token ' + ${token.tokenNumber}">Token</span>
+        </div>
+
+        <!-- Patient Info Callout -->
+        <div class="p-3 bg-light rounded-3 mb-4 d-flex justify-content-between text-xs">
+            <div>
+                <strong class="text-dark fs-6 d-block" th:text="${patient.fullName}">Patient Name</strong>
+                <span class="text-muted" th:text="'ID: ' + ${patient.patientCode} + ' | Age: ' + ${patient.age} + ' yrs | Blood Group: ' + ${patient.bloodGroup}">Details</span>
+            </div>
+            <div class="text-end">
+                <span class="text-danger font-bold d-block" th:text="'Allergies: ' + ${patient.allergies != null ? patient.allergies : 'None'}">Allergies</span>
+                <span class="text-muted" th:text="'History: ' + ${patient.medicalHistory != null ? patient.medicalHistory : 'None'}">History</span>
+            </div>
+        </div>
+
+        <form th:action="@{/doctor/consultation/save}" method="post" class="space-y-3">
+            <input type="hidden" name="patientId" th:value="${patient.id}" />
+            <input type="hidden" name="doctorId" th:value="${doctor.id}" />
+            <input type="hidden" name="tokenId" th:value="${token.id}" />
+            <input type="hidden" name="tokenNumber" th:value="${token.tokenNumber}" />
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label text-xs font-bold text-uppercase">Chief Complaint</label>
+                    <textarea name="chiefComplaint" class="form-control rounded-3 text-xs" rows="2" required placeholder="Patient symptoms...">Fever, cough, and throat irritation for 2 days.</textarea>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label text-xs font-bold text-uppercase">Clinical Diagnosis</label>
+                    <textarea name="diagnosis" class="form-control rounded-3 text-xs fw-bold" rows="2" required placeholder="Diagnosis findings...">Acute Viral Upper Respiratory Infection</textarea>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-xs font-bold text-uppercase">Treatment Plan</label>
+                <input type="text" name="treatment" class="form-control rounded-3 text-xs" value="Symptomatic management, hydration, rest." />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-xs font-bold text-uppercase">Doctor Notes & Advice</label>
+                <textarea name="doctorNotes" class="form-control rounded-3 text-xs" rows="2">Rest for 3 days. Return if fever exceeds 102°F.</textarea>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                <a href="/doctor/dashboard" class="btn btn-light font-bold text-xs">Cancel</a>
+                <button type="submit" class="btn btn-success font-black text-xs px-4 rounded-3 shadow">
+                    <i class="fa-solid fa-circle-check me-1"></i> Save Visit & Complete Token
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

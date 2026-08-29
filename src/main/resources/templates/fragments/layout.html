@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title th:text="${title} + ' — MedFlow Hospital Platform'">MedFlow Hospital Platform</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #0f172a; }
+        h1, h2, h3, h4, .font-heading { font-family: 'Outfit', sans-serif; }
+        .sidebar { min-height: calc(100vh - 60px); background-color: #ffffff; border-right: 1px solid #e2e8f0; }
+        .sidebar .nav-link { color: #475569; font-weight: 600; font-size: 0.85rem; border-radius: 0.75rem; padding: 0.65rem 1rem; margin-bottom: 0.25rem; }
+        .sidebar .nav-link.active, .sidebar .nav-link:hover { background-color: #0284c7; color: #ffffff !important; }
+        .sidebar .nav-link.active i, .sidebar .nav-link:hover i { color: #ffffff !important; }
+        .badge-critical { background-color: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; font-weight: 700; }
+        .badge-high { background-color: #fef3c7; color: #92400e; border: 1px solid #fcd34d; font-weight: 700; }
+        .badge-active { background-color: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; font-weight: 600; }
+        .badge-waiting { background-color: #fef3c7; color: #92400e; border: 1px solid #fcd34d; font-weight: 600; }
+        .digital-ticket { background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%); border: 2px dashed #0284c7; border-radius: 1.5rem; }
+    </style>
+</head>
+<body>
+
+<!-- Header Navigation Bar -->
+<nav th:fragment="header" class="navbar navbar-expand-lg sticky-top bg-white border-bottom shadow-sm py-2">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand d-flex items-center gap-2 font-black font-heading text-xl" href="/dashboard">
+            <span class="p-2 rounded-xl bg-primary text-white d-inline-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </span>
+            <span>Med<span class="text-primary">Flow</span></span>
+        </a>
+
+        <div class="ms-auto d-flex align-items-center gap-3">
+            
+            <!-- Quick Login Role Switcher Pills -->
+            <div class="dropdown d-none d-md-block">
+                <button class="btn btn-outline-primary btn-sm rounded-pill font-semibold dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                    <i class="fa-solid fa-arrows-rotate me-1"></i> Role Switcher
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end shadow-lg rounded-3 text-xs">
+                    <li><h6 class="dropdown-header">Select Role Session</h6></li>
+                    <li><a class="dropdown-item py-2" href="/demo-login/patient"><i class="fa-solid fa-hospital-user text-warning me-2"></i> Patient (Arun Kumar)</a></li>
+                    <li><a class="dropdown-item py-2" href="/demo-login/admin"><i class="fa-solid fa-user-shield text-purple-500 me-2"></i> Admin</a></li>
+                    <li><a class="dropdown-item py-2" href="/demo-login/receptionist"><i class="fa-solid fa-headset text-info me-2"></i> Receptionist</a></li>
+                    <li><a class="dropdown-item py-2" href="/demo-login/doctor"><i class="fa-solid fa-user-doctor text-success me-2"></i> Doctor</a></li>
+                    <li><a class="dropdown-item py-2" href="/demo-login/nurse"><i class="fa-solid fa-user-nurse text-pink-500 me-2"></i> Nurse</a></li>
+                    <li><a class="dropdown-item py-2" href="/demo-login/emergency"><i class="fa-solid fa-truck-medical text-danger me-2"></i> Emergency Staff</a></li>
+                </ul>
+            </div>
+
+            <!-- Authenticated User Profile -->
+            <div sec:authorize="isAuthenticated()" class="d-flex align-items-center gap-2 ps-3 border-start">
+                <div class="text-end d-none d-sm-block">
+                    <div class="fw-bold text-xs" sec:authentication="name">User</div>
+                    <div class="text-muted text-[10px]" sec:authentication="principal.authorities">Role</div>
+                </div>
+                <a href="/logout" class="btn btn-light btn-sm rounded-circle p-2 text-secondary" title="Logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </a>
+            </div>
+
+            <div sec:authorize="!isAuthenticated()" class="d-flex gap-2">
+                <a href="/patient/register" class="btn btn-outline-primary btn-sm rounded-pill font-bold px-3">Register</a>
+                <a href="/login" class="btn btn-primary btn-sm rounded-pill font-bold px-3">Login</a>
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+<!-- Sidebar Navigation -->
+<div th:fragment="sidebar(activeItem)" class="sidebar p-3 d-flex flex-column">
+    <div class="nav flex-column nav-pills">
+        <div class="px-3 py-2 text-uppercase text-muted font-bold text-[10px] tracking-wider">Main Navigation</div>
+
+        <a class="nav-link" th:classappend="${activeItem == 'dashboard' ? 'active' : ''}" href="/dashboard">
+            <i class="fa-solid fa-chart-pie me-2 text-primary"></i> Dashboard
+        </a>
+
+        <a class="nav-link" th:classappend="${activeItem == 'profile' ? 'active' : ''}" href="/patient/profile">
+            <i class="fa-solid fa-id-card me-2 text-warning"></i> My Patient Profile
+        </a>
+
+        <a class="nav-link" th:classappend="${activeItem == 'emergency' ? 'active' : ''}" href="/emergency/dashboard">
+            <i class="fa-solid fa-truck-medical me-2 text-danger"></i> Emergency Center
+        </a>
+
+        <div class="px-3 pt-3 pb-1 text-uppercase text-muted font-bold text-[10px] tracking-wider">Clinical Operations</div>
+
+        <a class="nav-link" th:classappend="${activeItem == 'patients' ? 'active' : ''}" href="/patients">
+            <i class="fa-solid fa-hospital-user me-2 text-info"></i> Patient Directory
+        </a>
+
+        <a class="nav-link" th:classappend="${activeItem == 'medical-records' ? 'active' : ''}" href="/medical-records">
+            <i class="fa-solid fa-file-medical me-2 text-teal-600"></i> Medical History
+        </a>
+
+        <a class="nav-link" th:classappend="${activeItem == 'tokens' ? 'active' : ''}" href="/tokens">
+            <i class="fa-solid fa-ticket me-2 text-warning"></i> Token Queues
+        </a>
+
+        <a class="nav-link" th:classappend="${activeItem == 'appointments' ? 'active' : ''}" href="/appointments">
+            <i class="fa-solid fa-calendar-check me-2 text-purple-500"></i> Appointments
+        </a>
+
+        <a class="nav-link" th:classappend="${activeItem == 'triage' ? 'active' : ''}" href="/triage">
+            <i class="fa-solid fa-notes-medical me-2 text-danger"></i> Triage Calculator
+        </a>
+
+        <a class="nav-link" th:classappend="${activeItem == 'beds' ? 'active' : ''}" href="/beds">
+            <i class="fa-solid fa-bed me-2 text-success"></i> Bed Management
+        </a>
+
+        <div class="px-3 pt-3 pb-1 text-uppercase text-muted font-bold text-[10px] tracking-wider">Administration</div>
+
+        <a class="nav-link" th:classappend="${activeItem == 'doctors' ? 'active' : ''}" href="/doctor/list">
+            <i class="fa-solid fa-user-doctor me-2 text-success"></i> Doctors Roster
+        </a>
+
+        <a class="nav-link" th:classappend="${activeItem == 'departments' ? 'active' : ''}" href="/departments">
+            <i class="fa-solid fa-building-user me-2 text-secondary"></i> Departments
+        </a>
+
+        <a class="nav-link" th:classappend="${activeItem == 'reports' ? 'active' : ''}" href="/reports">
+            <i class="fa-solid fa-chart-line me-2 text-primary"></i> Reports & Analytics
+        </a>
+
+        <a class="nav-link" th:classappend="${activeItem == 'audit-logs' ? 'active' : ''}" href="/audit-logs">
+            <i class="fa-solid fa-shield-halved me-2 text-dark"></i> Audit Logs
+        </a>
+    </div>
+
+    <div class="mt-auto pt-3 border-top text-center text-muted text-[11px]">
+        <i class="fa-solid fa-hospital text-primary me-1"></i> MedFlow Spring Boot v2.5
+    </div>
+</div>
+
+<!-- Bootstrap 5 JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

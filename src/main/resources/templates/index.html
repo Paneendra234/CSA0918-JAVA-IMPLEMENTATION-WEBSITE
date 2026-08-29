@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Smart Hospital Management')}"></head>
+<body class="bg-dark text-white font-sans">
+
+<!-- Hotline Banner -->
+<div class="bg-danger text-white py-2 text-center text-xs font-bold shadow-sm">
+    <i class="fa-solid fa-phone-volume me-2"></i> 24/7 EMERGENCY RESPONSE HOTLINE: <a href="tel:911" class="text-white text-decoration-underline font-black">+1 (800) 999-MEDFLOW</a>
+    <a href="/demo-login/emergency" class="btn btn-light btn-sm text-danger font-black ms-3 py-0 px-2 rounded">Emergency Portal <i class="fa-solid fa-arrow-right"></i></a>
+</div>
+
+<!-- Navigation Bar -->
+<nav th:replace="~{fragments/layout :: header}"></nav>
+
+<!-- Hero Section -->
+<div class="container py-5">
+    <div class="row align-items-center gy-5">
+        <div class="col-lg-7">
+            <span class="badge bg-primary bg-opacity-20 text-primary border border-primary border-opacity-30 rounded-pill px-3 py-2 text-xs font-bold mb-3 d-inline-block">
+                <i class="fa-solid fa-hospital me-1"></i> Java Spring Boot Enterprise Platform
+            </span>
+
+            <h1 class="display-4 font-black tracking-tight leading-tight text-white mb-4">
+                Smart Hospital <br />
+                <span class="text-primary">Workflow & Queue Platform</span>
+            </h1>
+
+            <p class="lead text-secondary max-w-2xl mb-4">
+                Manage patients, digital token queues, doctor consultations, triage prioritization, and real-time emergency bed management from one intelligent Java platform.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3 mb-5">
+                <a href="/login" class="btn btn-primary btn-lg rounded-3 px-4 font-bold shadow-lg">Get Started <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                <a href="/demo-login/emergency" class="btn btn-danger btn-lg rounded-3 px-4 font-bold pulse-emergency"><i class="fa-solid fa-truck-medical me-2"></i> Emergency Assistance</a>
+            </div>
+
+            <!-- 1-Click Preset Demo Role Buttons -->
+            <div class="pt-4 border-top border-secondary border-opacity-25">
+                <span class="text-xs text-secondary font-semibold d-block mb-2">1-Click Live Demo Role Selection:</span>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="/demo-login/admin" class="btn btn-outline-purple text-purple-300 border-purple-800 btn-sm rounded-3 font-bold"><i class="fa-solid fa-user-shield me-1"></i> Admin</a>
+                    <a href="/demo-login/receptionist" class="btn btn-outline-info text-info border-info btn-sm rounded-3 font-bold"><i class="fa-solid fa-headset me-1"></i> Receptionist</a>
+                    <a href="/demo-login/doctor" class="btn btn-outline-success text-success border-success btn-sm rounded-3 font-bold"><i class="fa-solid fa-user-doctor me-1"></i> Doctor</a>
+                    <a href="/demo-login/nurse" class="btn btn-outline-pink text-pink-300 border-pink-800 btn-sm rounded-3 font-bold"><i class="fa-solid fa-user-nurse me-1"></i> Nurse</a>
+                    <a href="/demo-login/emergency" class="btn btn-outline-danger text-danger border-danger btn-sm rounded-3 font-bold"><i class="fa-solid fa-truck-medical me-1"></i> Emergency Staff</a>
+                    <a href="/demo-login/patient" class="btn btn-outline-warning text-warning border-warning btn-sm rounded-3 font-bold"><i class="fa-solid fa-hospital-user me-1"></i> Patient Portal</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-lg-5">
+            <div class="digital-ticket p-4 text-center shadow-2xl text-dark">
+                <div class="d-flex justify-content-between align-items-center text-xs font-bold text-primary mb-3">
+                    <span><i class="fa-solid fa-hospital me-1"></i> MedFlow General Medicine</span>
+                    <span class="badge bg-success text-white">LIVE QUEUE</span>
+                </div>
+
+                <div class="py-3">
+                    <span class="text-muted text-uppercase tracking-wider text-xs font-bold d-block">NOW SERVING TOKEN</span>
+                    <span class="display-3 font-black text-primary tracking-wider">G024</span>
+                </div>
+
+                <div class="row pt-3 border-top text-start text-xs">
+                    <div class="col-6">
+                        <span class="text-muted d-block text-[10px]">Attending Physician</span>
+                        <strong class="text-dark">Dr. Arun Kumar</strong>
+                    </div>
+                    <div class="col-6 text-end">
+                        <span class="text-muted d-block text-[10px]">Est. Wait Time</span>
+                        <strong class="text-warning">12 Mins</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

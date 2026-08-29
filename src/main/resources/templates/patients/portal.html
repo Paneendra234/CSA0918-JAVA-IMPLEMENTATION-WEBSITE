@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Patient Dashboard')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: header}"></nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar Navigation -->
+        <div class="col-md-3 col-lg-2 px-0">
+            <div th:replace="~{fragments/layout :: sidebar('dashboard')}"></div>
+        </div>
+
+        <!-- Main Workspace -->
+        <main class="col-md-9 col-lg-10 p-4">
+            
+            <!-- Patient Header Banner -->
+            <div class="p-4 rounded-4 bg-primary text-white mb-4 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="badge bg-white text-primary rounded-pill px-3 py-1 text-xs font-bold mb-2">
+                            <i class="fa-solid fa-hospital-user me-1"></i> Patient Portal
+                        </span>
+                        <h2 class="font-black font-heading m-0" th:text="'Welcome, ' + ${patient.fullName} + '!'">Welcome, Patient!</h2>
+                        <p class="text-white text-opacity-80 text-xs mt-1 mb-0" th:text="'Patient ID: ' + ${patient.patientCode} + ' | Email: ' + ${patient.email} + ' | Blood Group: ' + ${patient.bloodGroup}">Details</p>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <a href="/patient/profile" class="btn btn-light text-primary font-black rounded-3 px-3 shadow-sm">
+                            <i class="fa-solid fa-user me-1"></i> My Profile
+                        </a>
+                        <a th:href="@{'/tokens/generate?patientId=' + ${patient.id}}" class="btn btn-warning text-dark font-black rounded-3 px-3 shadow-sm">
+                            <i class="fa-solid fa-ticket me-1"></i> Generate Token
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Spotlight Live Digital Token Voucher -->
+            <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="font-bold font-heading text-dark m-0"><i class="fa-solid fa-ticket text-primary me-2"></i> My Active Digital Token Queue</h5>
+                    <a th:href="@{'/tokens/generate?patientId=' + ${patient.id}}" class="text-xs font-bold text-primary">+ Request New Token</a>
+                </div>
+
+                <div th:if="${activeToken != null}" class="digital-ticket p-4 text-center max-w-xl mx-auto shadow-lg">
+                    <div class="d-flex justify-content-between text-xs font-bold text-primary border-bottom pb-2 mb-3">
+                        <span th:text="'MedFlow ' + ${activeToken.department.name}">Dept</span>
+                        <span class="badge bg-primary text-white text-[10px]" th:text="${activeToken.status}">WAITING</span>
+                    </div>
+
+                    <div class="py-2">
+                        <span class="text-muted text-uppercase tracking-wider text-xs font-bold d-block">YOUR TOKEN NUMBER</span>
+                        <span class="display-3 font-black text-primary tracking-wider" th:text="${activeToken.tokenNumber}">G024</span>
+                    </div>
+
+                    <div class="row g-2 p-3 bg-light rounded-3 text-xs border mb-3">
+                        <div class="col-4 border-end">
+                            <span class="text-muted text-[10px] uppercase font-bold d-block">Queue Position</span>
+                            <strong class="text-primary fs-6" th:text="${queuePosition > 0 ? '#' + queuePosition : 'Active'}">#1</strong>
+                        </div>
+                        <div class="col-4 border-end">
+                            <span class="text-muted text-[10px] uppercase font-bold d-block">Consulting Doctor</span>
+                            <strong class="text-dark" th:text="${activeToken.doctor != null ? activeToken.doctor.fullName : 'Assigned Physician'}">Doctor</strong>
+                        </div>
+                        <div class="col-4">
+                            <span class="text-muted text-[10px] uppercase font-bold d-block">Est. Wait Time</span>
+                            <strong class="text-warning fs-6" th:text="${activeToken.estimatedWaitMinutes} + ' Min'">15 Min</strong>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-center gap-2">
+                        <a th:href="@{'/tokens/ticket/' + ${activeToken.id}}" class="btn btn-primary btn-sm font-bold rounded-3 px-4"><i class="fa-solid fa-print me-1"></i> Print Ticket Voucher</a>
+                        <a th:href="@{'/tokens/cancel/' + ${activeToken.id}}" onclick="return confirm('Are you sure you want to cancel this token?');" class="btn btn-outline-danger btn-sm font-bold rounded-3 px-3"><i class="fa-solid fa-ban me-1"></i> Cancel Token</a>
+                    </div>
+                </div>
+
+                <div th:if="${activeToken == null}" class="p-4 text-center bg-light rounded-4 border border-dashed">
+                    <i class="fa-solid fa-ticket text-muted fs-2 mb-2"></i>
+                    <h6 class="font-bold text-dark text-sm">No Active Queue Token Right Now</h6>
+                    <p class="text-muted text-xs mb-3">Generate a digital token to join your department consultation queue.</p>
+                    <a th:href="@{'/tokens/generate?patientId=' + ${patient.id}}" class="btn btn-primary btn-sm font-bold rounded-3 px-3">+ Issue Digital Token</a>
+                </div>
+            </div>
+
+            <!-- Appointments & History Grid -->
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="font-bold font-heading text-dark m-0"><i class="fa-solid fa-calendar-check text-purple-600 me-2"></i> My Outpatient Appointments</h5>
+                            <a href="/appointments?openModal=true" class="text-xs text-purple-600 font-bold">Book New</a>
+                        </div>
+
+                        <div th:if="${#lists.isEmpty(appointments)}" class="text-muted text-xs py-3 text-center">
+                            No scheduled appointments.
+                        </div>
+
+                        <div class="list-group list-group-flush text-xs">
+                            <div th:each="apt : ${appointments}" class="list-group-item px-0 py-2 border-bottom d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong class="text-dark" th:text="${apt.appointmentCode} + ' — ' + ${apt.doctor.fullName}">Appointment</strong>
+                                    <div class="text-muted" th:text="${apt.department.name} + ' | ' + ${apt.appointmentDate} + ' at ' + ${apt.timeSlot}">Time</div>
+                                </div>
+                                <span class="badge bg-purple-100 text-purple-800 font-bold" th:text="${apt.status}">SCHEDULED</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="font-bold font-heading text-dark m-0"><i class="fa-solid fa-file-medical text-teal-600 me-2"></i> My Patient Medical History</h5>
+                            <a href="/medical-records" class="text-xs text-teal-600 font-bold">View Complete Records</a>
+                        </div>
+
+                        <div th:if="${#lists.isEmpty(medicalRecords)}" class="text-muted text-xs py-3 text-center">
+                            No medical records found. <a href="/medical-records/new" class="text-primary font-bold">Add first record</a>
+                        </div>
+
+                        <div class="list-group list-group-flush text-xs">
+                            <div th:each="rec : ${medicalRecords}" class="list-group-item px-0 py-2 border-bottom">
+                                <div class="d-flex justify-content-between">
+                                    <strong class="text-dark" th:text="${rec.diagnosis}">Diagnosis</strong>
+                                    <span class="text-muted font-mono" th:text="${#temporals.format(rec.recordDate, 'dd-MM-yyyy')}">Date</span>
+                                </div>
+                                <div class="text-muted" th:text="'Type: ' + ${rec.visitType} + ' | Rx: ' + (${rec.prescribedMedications != null ? rec.prescribedMedications : 'None'})">Details</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+</body>
+</html>

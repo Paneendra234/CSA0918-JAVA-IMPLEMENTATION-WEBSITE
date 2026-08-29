@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Emergency Registration')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: header}"></nav>
+
+<div class="container py-5">
+    <div class="card border-0 shadow-lg rounded-4 p-4 max-w-2xl mx-auto">
+        <h3 class="font-black font-heading text-danger mb-4 pb-2 border-bottom">
+            <i class="fa-solid fa-truck-medical me-2"></i> Register Emergency Case
+        </h3>
+
+        <form th:action="@{/emergency/register}" method="post" th:object="${emergencyDto}" class="space-y-3">
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label text-xs font-bold text-uppercase">Patient Full Name</label>
+                    <input type="text" th:field="*{patientName}" class="form-control rounded-3 text-xs" required value="Robert Vance" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label text-xs font-bold text-uppercase">Age</label>
+                    <input type="number" th:field="*{age}" class="form-control rounded-3 text-xs" required value="52" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label text-xs font-bold text-uppercase">Gender</label>
+                    <select th:field="*{gender}" class="form-select rounded-3 text-xs">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label text-xs font-bold text-uppercase">Arrival Method</label>
+                    <select th:field="*{arrivalMethod}" class="form-select rounded-3 text-xs">
+                        <option value="Ambulance">Ambulance</option>
+                        <option value="Walk-in">Walk-in</option>
+                        <option value="Police">Police</option>
+                        <option value="Referral">Referral</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label text-xs font-bold text-uppercase">Priority Classification</label>
+                    <select th:field="*{priority}" class="form-select rounded-3 text-xs fw-bold text-danger">
+                        <option value="CRITICAL">CRITICAL (Immediate Life Threat)</option>
+                        <option value="HIGH">HIGH (Urgent)</option>
+                        <option value="MEDIUM">MEDIUM (Prompt)</option>
+                        <option value="LOW">LOW (Standard)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-xs font-bold text-uppercase">Symptoms & Injury Details</label>
+                <textarea th:field="*{symptoms}" class="form-control rounded-3 text-xs" rows="3" required placeholder="Describe acute trauma...">Acute chest pain, dyspnea, sweating following exertion.</textarea>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                <a href="/emergency/dashboard" class="btn btn-light font-bold text-xs">Cancel</a>
+                <button type="submit" class="btn btn-danger font-black text-xs px-4 rounded-3 shadow">
+                    Register Emergency Case
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

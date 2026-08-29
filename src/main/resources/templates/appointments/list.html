@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Appointments')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: header}"></nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-3 col-lg-2 px-0">
+            <div th:replace="~{fragments/layout :: sidebar('appointments')}"></div>
+        </div>
+
+        <main class="col-md-9 col-lg-10 p-4">
+            
+            <div class="p-4 rounded-4 bg-purple-900 text-white mb-4 shadow-sm" style="background: linear-gradient(135deg, #581c87 0%, #0f172a 100%);">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="badge bg-white text-purple-900 rounded-pill px-3 py-1 text-xs font-bold mb-2">
+                            <i class="fa-solid fa-calendar-check me-1"></i> Outpatient Scheduler
+                        </span>
+                        <h2 class="font-black font-heading m-0">Appointment Scheduler</h2>
+                        <p class="text-white text-opacity-80 text-xs mt-1 mb-0">Book, reschedule, confirm, or check-in outpatient appointments.</p>
+                    </div>
+
+                    <button class="btn btn-light text-purple-900 font-black rounded-3 px-4 shadow-sm" data-bs-toggle="modal" data-bs-target="#bookAptModal">
+                        <i class="fa-solid fa-calendar-plus me-1"></i> Book Appointment
+                    </button>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <div class="table-responsive">
+                    <table class="table table-hover text-xs align-middle">
+                        <thead class="table-light font-bold text-uppercase">
+                            <tr>
+                                <th>Appointment ID</th>
+                                <th>Patient Name</th>
+                                <th>Doctor & Dept</th>
+                                <th>Date & Time</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th class="text-end">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="a : ${appointments}">
+                                <td class="fw-bold text-primary fs-6" th:text="${a.appointmentCode}">APT-501</td>
+                                <td class="fw-bold text-dark" th:text="${a.patient.fullName}">Patient</td>
+                                <td th:text="${a.doctor.fullName} + ' (' + ${a.department.name} + ')'">Doctor</td>
+                                <td class="fw-bold text-dark"><i class="fa-solid fa-clock text-primary me-1"></i> <span th:text="${a.appointmentDate} + ' at ' + ${a.timeSlot}">Time</span></td>
+                                <td th:text="${a.type}">Type</td>
+                                <td><span class="badge" th:classappend="${a.status == 'CONFIRMED' ? 'badge-active' : 'badge-waiting'}" th:text="${a.status}">SCHEDULED</span></td>
+                                <td class="text-end">
+                                    <form th:if="${a.status != 'COMPLETED'}" th:action="@{'/appointments/status/' + ${a.id}}" method="post" class="d-inline">
+                                        <input type="hidden" name="status" value="CONFIRMED" />
+                                        <button type="submit" class="btn btn-success btn-sm rounded-3 font-bold">Confirm</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<!-- Book Appointment Modal -->
+<div class="modal fade" id="bookAptModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow-lg">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title font-bold"><i class="fa-solid fa-calendar-plus text-primary me-2"></i> Book Appointment</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form th:action="@{/appointments/book}" method="post">
+                <div class="modal-body space-y-3 text-xs">
+                    <div class="mb-3">
+                        <label class="form-label font-bold text-uppercase">Patient</label>
+                        <select name="patientId" class="form-select rounded-3 text-xs" required>
+                            <option th:each="p : ${patients}" th:value="${p.id}" th:text="${p.fullName} + ' (' + ${p.patientCode} + ')'"></option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label font-bold text-uppercase">Department</label>
+                        <select name="departmentId" class="form-select rounded-3 text-xs" required>
+                            <option th:each="d : ${departments}" th:value="${d.id}" th:text="${d.name}"></option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label font-bold text-uppercase">Doctor</label>
+                        <select name="doctorId" class="form-select rounded-3 text-xs" required>
+                            <option th:each="doc : ${doctors}" th:value="${doc.id}" th:text="${doc.fullName} + ' (' + ${doc.department.name} + ')'"></option>
+                        </select>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label font-bold text-uppercase">Date</label>
+                            <input type="date" name="date" class="form-control rounded-3 text-xs" required value="2025-04-15" />
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label font-bold text-uppercase">Time Slot</label>
+                            <select name="timeSlot" class="form-select rounded-3 text-xs">
+                                <option value="09:00 AM">09:00 AM</option>
+                                <option value="10:30 AM">10:30 AM</option>
+                                <option value="02:15 PM">02:15 PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <input type="hidden" name="type" value="New Consultation" />
+                </div>
+                <div class="modal-footer border-top">
+                    <button type="button" class="btn btn-light btn-sm font-bold" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary btn-sm font-black px-4 rounded-3 shadow">Confirm Booking</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('openModal') === 'true') {
+            const modalEl = document.getElementById('bookAptModal');
+            if (modalEl && typeof bootstrap !== 'undefined') {
+                const modal = new bootstrap.Modal(modalEl);
+                modal.show();
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

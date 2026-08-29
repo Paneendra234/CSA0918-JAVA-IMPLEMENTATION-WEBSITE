@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Doctors Roster')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: header}"></nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-3 col-lg-2 px-0">
+            <div th:replace="~{fragments/layout :: sidebar('doctors')}"></div>
+        </div>
+
+        <main class="col-md-9 col-lg-10 p-4">
+            
+            <div class="p-4 rounded-4 bg-success text-white mb-4 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="badge bg-white text-success rounded-pill px-3 py-1 text-xs font-bold mb-2">
+                            <i class="fa-solid fa-user-doctor me-1"></i> Medical Staff
+                        </span>
+                        <h2 class="font-black font-heading m-0">Consultant Doctors Directory</h2>
+                        <p class="text-white text-opacity-80 text-xs mt-1 mb-0">Physician shift rosters, room assignments, and availability status.</p>
+                    </div>
+
+                    <button class="btn btn-light text-success font-black rounded-3 px-4 shadow-sm" data-bs-toggle="modal" data-bs-target="#addDocModal">
+                        <i class="fa-solid fa-plus-circle me-1"></i> Add Doctor
+                    </button>
+                </div>
+            </div>
+
+            <!-- Doctors Grid -->
+            <div class="row g-4">
+                <div th:each="d : ${doctors}" class="col-md-6 col-lg-4">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 h-100 d-flex flex-column justify-between">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <h5 class="font-black font-heading text-dark m-0" th:text="${d.fullName}">Doctor Name</h5>
+                                    <span class="text-muted text-xs" th:text="${d.specialization}">Spec</span>
+                                </div>
+                                <span class="badge" th:classappend="${d.availabilityStatus == 'AVAILABLE' ? 'badge-active' : 'badge-waiting'}" th:text="${d.availabilityStatus}">AVAILABLE</span>
+                            </div>
+
+                            <div class="p-3 bg-light rounded-3 text-xs space-y-1">
+                                <div>Department: <strong class="text-dark" th:text="${d.department.name}">Dept</strong></div>
+                                <div>Room: <strong class="text-dark" th:text="${d.roomNumber}">Room</strong></div>
+                                <div>Shift: <strong class="text-dark" th:text="${d.shiftTiming}">Shift</strong></div>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-top mt-3 text-xs d-flex justify-content-between align-items-center">
+                            <span class="text-muted">Patients today: <strong class="text-dark" th:text="${d.todayPatientsCount}">0</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<!-- Add Doctor Modal -->
+<div class="modal fade" id="addDocModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow-lg">
+            <div class="modal-header border-bottom">
+                <h5 class="modal-title font-bold"><i class="fa-solid fa-user-plus text-success me-2"></i> Add Consultant Doctor</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form th:action="@{/doctor/save}" method="post">
+                <div class="modal-body space-y-3 text-xs">
+                    <div class="mb-3">
+                        <label class="form-label font-bold text-uppercase">Doctor Code</label>
+                        <input type="text" name="doctorCode" class="form-control rounded-3 text-xs" required value="DOC111" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label font-bold text-uppercase">Full Name</label>
+                        <input type="text" name="fullName" class="form-control rounded-3 text-xs" required value="Dr. Helen Carter" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label font-bold text-uppercase">Specialization</label>
+                        <input type="text" name="specialization" class="form-control rounded-3 text-xs" required value="Senior Cardiologist" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label font-bold text-uppercase">Department</label>
+                        <select name="departmentId" class="form-select rounded-3 text-xs" required>
+                            <option th:each="d : ${departments}" th:value="${d.id}" th:text="${d.name}"></option>
+                        </select>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label font-bold text-uppercase">Room Number</label>
+                            <input type="text" name="roomNumber" class="form-control rounded-3 text-xs" required value="Room 208" />
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label font-bold text-uppercase">Shift Timing</label>
+                            <input type="text" name="shiftTiming" class="form-control rounded-3 text-xs" value="08:00 AM - 04:00 PM" />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-top">
+                    <button type="button" class="btn btn-light btn-sm font-bold" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success btn-sm font-black px-4 rounded-3 shadow">Save Doctor</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Nurse Dashboard')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: header}"></nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-3 col-lg-2 px-0">
+            <div th:replace="~{fragments/layout :: sidebar('dashboard')}"></div>
+        </div>
+
+        <main class="col-md-9 col-lg-10 p-4">
+            
+            <div class="p-4 rounded-4 bg-danger text-white mb-4 shadow-sm" style="background: linear-gradient(135deg, #991b1b 0%, #0f172a 100%);">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="badge bg-white text-danger rounded-pill px-3 py-1 text-xs font-bold mb-2">
+                            <i class="fa-solid fa-user-nurse me-1"></i> Nursing Ward & Triage Command
+                        </span>
+                        <h2 class="font-black font-heading m-0">Nursing Care Dashboard</h2>
+                        <p class="text-white text-opacity-80 text-xs mt-1 mb-0">Record vital signs, perform triage scoring, and assign ward beds.</p>
+                    </div>
+
+                    <a href="/triage" class="btn btn-light text-danger font-black rounded-3 px-4 shadow-sm">
+                        <i class="fa-solid fa-calculator me-1"></i> Open Triage Calculator
+                    </a>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 text-center">
+                        <span class="text-muted text-xs font-bold uppercase">Available Inpatient Beds</span>
+                        <h2 class="font-black text-success my-2" th:text="${availableBeds}">0</h2>
+                        <a href="/beds" class="text-xs text-primary font-bold">Bed Management</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 text-center">
+                        <span class="text-muted text-xs font-bold uppercase">Occupied Beds</span>
+                        <h2 class="font-black text-primary my-2" th:text="${occupiedBeds}">0</h2>
+                        <span class="text-muted text-xs font-semibold">Admitted Patients</span>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+</body>
+</html>

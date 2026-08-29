@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Departments')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: header}"></nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-3 col-lg-2 px-0">
+            <div th:replace="~{fragments/layout :: sidebar('departments')}"></div>
+        </div>
+
+        <main class="col-md-9 col-lg-10 p-4">
+            
+            <div class="p-4 rounded-4 bg-dark text-white mb-4 shadow-sm">
+                <h2 class="font-black font-heading m-0"><i class="fa-solid fa-building-user me-2 text-primary"></i> Clinical Department Directory</h2>
+                <p class="text-secondary text-xs mt-1 mb-0">Configure room blocks, prefix codes, and average consultation durations.</p>
+            </div>
+
+            <div class="row g-4">
+                <div th:each="d : ${departments}" class="col-md-6 col-lg-3">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="p-3 bg-primary bg-opacity-10 text-primary rounded-3 fs-4"><i th:class="'fa-solid ' + ${d.iconClass != null ? d.iconClass : 'fa-hospital'}"></i></span>
+                            <span class="badge bg-light text-dark border font-bold" th:text="'Room ' + ${d.roomBlock}">Room</span>
+                        </div>
+
+                        <h5 class="font-black font-heading text-dark m-0" th:text="${d.name}">Dept</h5>
+                        <span class="text-muted text-xs d-block mb-3" th:text="'Code: ' + ${d.code}">Code</span>
+
+                        <div class="p-3 bg-light rounded-3 text-xs space-y-1 mt-auto">
+                            <div class="d-flex justify-content-between"><span>Avg Wait Time:</span> <strong class="text-dark" th:text="${d.averageWaitMinutes} + ' min'">15 min</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+</body>
+</html>

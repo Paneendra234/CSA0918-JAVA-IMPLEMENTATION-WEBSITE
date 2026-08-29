@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Audit Logs')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: header}"></nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-3 col-lg-2 px-0">
+            <div th:replace="~{fragments/layout :: sidebar('audit-logs')}"></div>
+        </div>
+
+        <main class="col-md-9 col-lg-10 p-4">
+            
+            <div class="p-4 rounded-4 bg-dark text-white mb-4 shadow-sm">
+                <h2 class="font-black font-heading m-0"><i class="fa-solid fa-shield-halved text-primary me-2"></i> Security Audit Log Trail</h2>
+                <p class="text-secondary text-xs mt-1 mb-0">Security event audit stream tracking user actions, token updates, and triage assignments.</p>
+            </div>
+
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <div class="table-responsive">
+                    <table class="table table-hover text-xs font-mono align-middle">
+                        <thead class="table-light font-bold text-uppercase font-sans">
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>User & Role</th>
+                                <th>Action Event</th>
+                                <th>Target Record</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="l : ${auditLogs}">
+                                <td class="text-muted font-semibold" th:text="${#temporals.format(l.timestamp, 'dd-MM-yyyy HH:mm:ss')}">Time</td>
+                                <td class="fw-bold text-primary font-sans" th:text="${l.user}">User</td>
+                                <td class="fw-bold text-dark font-sans" th:text="${l.action}">Action</td>
+                                <td class="text-secondary font-sans" th:text="${l.recordDescription}">Description</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+</body>
+</html>

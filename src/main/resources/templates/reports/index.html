@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Reports & Analytics')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: header}"></nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-3 col-lg-2 px-0">
+            <div th:replace="~{fragments/layout :: sidebar('reports')}"></div>
+        </div>
+
+        <main class="col-md-9 col-lg-10 p-4">
+            
+            <div class="p-4 rounded-4 bg-dark text-white mb-4 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h2 class="font-black font-heading m-0"><i class="fa-solid fa-chart-line text-primary me-2"></i> Clinical Analytics & Reporting</h2>
+                        <p class="text-secondary text-xs mt-1 mb-0">Operational performance reports, bed occupancy rates, and emergency response metrics.</p>
+                    </div>
+
+                    <button onclick="window.print()" class="btn btn-light font-bold text-xs rounded-3 px-3"><i class="fa-solid fa-print me-1"></i> Print Summary</button>
+                </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 text-center">
+                        <span class="text-muted text-xs font-bold uppercase">Total Patient Volume</span>
+                        <h2 class="font-black text-primary my-2" th:text="${totalPatients}">0</h2>
+                        <span class="text-success text-xs font-semibold"><i class="fa-solid fa-arrow-trend-up"></i> Live records</span>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 text-center">
+                        <span class="text-muted text-xs font-bold uppercase">Total Bed Capacity</span>
+                        <h2 class="font-black text-success my-2" th:text="${availableBeds} + ' / ' + ${totalBeds}">0</h2>
+                        <span class="text-muted text-xs font-semibold">Beds Available</span>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm rounded-4 p-4 text-center">
+                        <span class="text-muted text-xs font-bold uppercase">Emergency Intake</span>
+                        <h2 class="font-black text-danger my-2" th:text="${emergencyCount}">0</h2>
+                        <span class="text-danger text-xs font-semibold">Cases registered</span>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+</body>
+</html>

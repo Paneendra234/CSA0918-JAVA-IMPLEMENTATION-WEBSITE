@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Patient Directory')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: header}"></nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-3 col-lg-2 px-0">
+            <div th:replace="~{fragments/layout :: sidebar('patients')}"></div>
+        </div>
+
+        <main class="col-md-9 col-lg-10 p-4">
+            
+            <div class="p-4 rounded-4 bg-info text-white mb-4 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="badge bg-white text-info rounded-pill px-3 py-1 text-xs font-bold mb-2">
+                            <i class="fa-solid fa-hospital-user me-1"></i> Directory
+                        </span>
+                        <h2 class="font-black font-heading m-0">Patient Medical Directory</h2>
+                        <p class="text-white text-opacity-80 text-xs mt-1 mb-0">Search electronic health records, issue tokens, and view medical histories.</p>
+                    </div>
+
+                    <a href="/patients/new" class="btn btn-light text-info font-black rounded-3 px-4 shadow-sm">
+                        <i class="fa-solid fa-user-plus me-1"></i> Register New Patient
+                    </a>
+                </div>
+            </div>
+
+            <!-- Search Panel -->
+            <div class="card border-0 shadow-sm rounded-4 p-3 mb-4">
+                <form th:action="@{/patients}" method="get" class="d-flex gap-2">
+                    <input type="text" name="query" th:value="${query}" class="form-control rounded-3 text-xs" placeholder="Search by Patient ID, Name, Phone..." />
+                    <button type="submit" class="btn btn-info text-white font-bold text-xs rounded-3 px-4">Search</button>
+                </form>
+            </div>
+
+            <!-- Patients Table -->
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <div class="table-responsive">
+                    <table class="table table-hover text-xs align-middle">
+                        <thead class="table-light font-bold text-uppercase">
+                            <tr>
+                                <th>Patient ID</th>
+                                <th>Name</th>
+                                <th>Age / Gender</th>
+                                <th>Blood Group</th>
+                                <th>Phone</th>
+                                <th>Registration Date</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="p : ${patients}">
+                                <td class="fw-bold text-primary fs-6" th:text="${p.patientCode}">P1001</td>
+                                <td class="fw-bold text-dark" th:text="${p.fullName}">Name</td>
+                                <td th:text="${p.age} + ' yrs / ' + ${p.gender}">38/M</td>
+                                <td><span class="badge bg-danger bg-opacity-20 text-danger font-bold" th:text="${p.bloodGroup}">O+</span></td>
+                                <td th:text="${p.phone}">Phone</td>
+                                <td class="text-muted" th:text="${#temporals.format(p.registrationDate, 'dd-MM-yyyy')}">Date</td>
+                                <td class="text-end space-x-1">
+                                    <a th:href="@{'/patients/profile/' + ${p.id}}" class="btn btn-outline-info btn-sm rounded-3 font-bold">Profile</a>
+                                    <a th:href="@{'/tokens/generate?patientId=' + ${p.id}}" class="btn btn-outline-primary btn-sm rounded-3 font-bold">Token</a>
+                                    <a th:href="@{'/patients/delete/' + ${p.id}}" onclick="return confirm('Delete patient record?')" class="btn btn-outline-danger btn-sm rounded-3"><i class="fa-solid fa-trash"></i></a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+</body>
+</html>

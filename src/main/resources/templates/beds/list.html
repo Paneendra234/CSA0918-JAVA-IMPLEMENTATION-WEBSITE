@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Bed Management')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: header}"></nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-3 col-lg-2 px-0">
+            <div th:replace="~{fragments/layout :: sidebar('beds')}"></div>
+        </div>
+
+        <main class="col-md-9 col-lg-10 p-4">
+            
+            <div class="p-4 rounded-4 bg-success text-white mb-4 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="badge bg-white text-success rounded-pill px-3 py-1 text-xs font-bold mb-2">
+                            <i class="fa-solid fa-bed me-1"></i> Inpatient Operations
+                        </span>
+                        <h2 class="font-black font-heading m-0">Bed Capacity & Allocation</h2>
+                        <p class="text-white text-opacity-80 text-xs mt-1 mb-0">Real-time status tracking for ICU, Emergency, and Ward inpatient beds.</p>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <span class="badge bg-white text-success fs-6 font-black px-3 py-2" th:text="${availableCount} + ' Available Beds'">0 Available</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Beds Cards Grid -->
+            <div class="row g-3">
+                <div th:each="b : ${beds}" class="col-6 col-md-4 col-lg-3">
+                    <div class="card border-2 shadow-sm rounded-4 p-3 d-flex flex-column justify-between h-100" th:classappend="${b.status == 'AVAILABLE' ? 'border-success' : b.status == 'OCCUPIED' ? 'border-primary' : 'border-secondary'}">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <strong class="font-black font-heading fs-5 text-dark" th:text="${b.bedCode}">Bed Code</strong>
+                                <span class="badge" th:classappend="${b.status == 'AVAILABLE' ? 'badge-active' : 'badge-waiting'}" th:text="${b.status}">AVAILABLE</span>
+                            </div>
+
+                            <div class="text-xs text-muted mb-2" th:text="${b.departmentType}">Department</div>
+
+                            <div class="pt-2 border-top text-xs" th:if="${b.assignedPatientName != null}">
+                                <strong class="text-dark d-block" th:text="${b.assignedPatientName}">Patient</strong>
+                                <span class="text-muted text-[10px]" th:text="'Assigned: ' + ${b.assignedDate}">Date</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-top mt-3">
+                            <form th:if="${b.status == 'OCCUPIED'}" th:action="@{'/beds/status/' + ${b.id}}" method="post">
+                                <input type="hidden" name="status" value="AVAILABLE" />
+                                <button type="submit" class="btn btn-success btn-sm w-100 font-bold">Discharge & Free Bed</button>
+                            </form>
+
+                            <form th:if="${b.status == 'AVAILABLE'}" th:action="@{'/beds/status/' + ${b.id}}" method="post">
+                                <input type="hidden" name="status" value="OCCUPIED" />
+                                <button type="submit" class="btn btn-outline-primary btn-sm w-100 font-bold">Mark Occupied</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+</body>
+</html>

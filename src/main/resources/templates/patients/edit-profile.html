@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Edit Patient Profile')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: header}"></nav>
+
+<div class="container py-5">
+    <div class="card border-0 shadow-lg rounded-4 p-4 max-w-2xl mx-auto">
+        
+        <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+            <h3 class="font-black font-heading text-primary m-0">
+                <i class="fa-solid fa-user-pen text-primary me-2"></i> Edit Patient Profile
+            </h3>
+            <span class="badge bg-primary fs-6 font-mono" th:text="${patient.patientCode}">P1001</span>
+        </div>
+
+        <form th:action="@{/patient/profile/update}" method="post" th:object="${patientDto}" class="space-y-3 text-xs">
+            
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label font-bold text-uppercase">Patient ID (Fixed)</label>
+                    <input type="text" class="form-control bg-light rounded-3 font-mono fw-bold text-muted" th:value="${patient.patientCode}" readonly />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label font-bold text-uppercase">Role (Fixed)</label>
+                    <input type="text" class="form-control bg-light rounded-3 font-bold text-muted" value="ROLE_PATIENT" readonly />
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label font-bold text-uppercase">Full Name</label>
+                    <input type="text" th:field="*{fullName}" class="form-control rounded-3 text-xs" required />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label font-bold text-uppercase">Phone Number</label>
+                    <input type="text" th:field="*{phone}" class="form-control rounded-3 text-xs" required />
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    <label class="form-label font-bold text-uppercase">Blood Group</label>
+                    <select th:field="*{bloodGroup}" class="form-select rounded-3 text-xs font-bold text-danger">
+                        <option value="O+">O+</option><option value="A+">A+</option><option value="B+">B+</option><option value="AB+">AB+</option>
+                        <option value="O-">O-</option><option value="A-">A-</option><option value="B-">B-</option><option value="AB-">AB-</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label font-bold text-uppercase">Emergency Contact</label>
+                    <input type="text" th:field="*{emergencyContact}" class="form-control rounded-3 text-xs" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label font-bold text-uppercase">Address</label>
+                    <input type="text" th:field="*{address}" class="form-control rounded-3 text-xs" />
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label font-bold text-uppercase">Known Allergies</label>
+                    <textarea th:field="*{allergies}" class="form-control rounded-3 text-xs" rows="2"></textarea>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label font-bold text-uppercase">Medical History</label>
+                    <textarea th:field="*{medicalHistory}" class="form-control rounded-3 text-xs" rows="2"></textarea>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                <a href="/patient/profile" class="btn btn-light font-bold text-xs">Cancel</a>
+                <button type="submit" class="btn btn-primary font-black text-xs px-4 rounded-3 shadow">
+                    Save Profile Changes
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>

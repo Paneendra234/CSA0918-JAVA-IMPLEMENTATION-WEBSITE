@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Emergency Control Center')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: header}"></nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-3 col-lg-2 px-0">
+            <div th:replace="~{fragments/layout :: sidebar('emergency')}"></div>
+        </div>
+
+        <main class="col-md-9 col-lg-10 p-4">
+            
+            <div class="p-4 rounded-4 bg-danger text-white mb-4 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="badge bg-white text-danger rounded-pill px-3 py-1 text-xs font-bold mb-2">
+                            <i class="fa-solid fa-triangle-exclamation me-1"></i> TRAUMA & ER COMMAND
+                        </span>
+                        <h2 class="font-black font-heading m-0">Emergency Control Center</h2>
+                        <p class="text-white text-opacity-80 text-xs mt-1 mb-0">Triage prioritization, trauma intake, bed assignment, and ambulance response.</p>
+                    </div>
+
+                    <a href="/emergency/register" class="btn btn-light text-danger font-black rounded-3 px-4 shadow-sm">
+                        <i class="fa-solid fa-plus-circle me-1"></i> Register Emergency Case
+                    </a>
+                </div>
+            </div>
+
+            <!-- Active Emergencies List -->
+            <div class="row g-4 mb-4">
+                <div th:each="e : ${activeEmergencies}" class="col-md-6">
+                    <div class="card border-2 shadow-sm rounded-4 p-4" th:classappend="${e.priority == 'CRITICAL' ? 'border-danger' : 'border-warning'}">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <h5 class="font-black font-heading text-dark m-0" th:text="${e.emergencyNumber} + ' — ' + ${e.patientName}">Case</h5>
+                                <span class="text-muted text-xs" th:text="'Age: ' + ${e.age} + ' | Gender: ' + ${e.gender} + ' | Arrival: ' + ${e.arrivalMethod}">Info</span>
+                            </div>
+                            <span class="badge" th:classappend="${e.priority == 'CRITICAL' ? 'badge-critical pulse-emergency' : 'badge-high'}" th:text="${e.priority}">CRITICAL</span>
+                        </div>
+
+                        <div class="p-3 bg-light rounded-3 text-xs mb-3">
+                            <strong class="text-dark">Symptoms:</strong> <span class="text-muted" th:text="${e.symptoms}">Symptoms</span>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center text-xs">
+                            <span class="text-muted">Workflow Stage: <strong class="text-primary" th:text="${e.stage}">Triage</strong></span>
+
+                            <form th:action="@{'/emergency/stage/' + ${e.id}}" method="post" class="d-inline">
+                                <input type="hidden" name="stage" value="Discharge" />
+                                <button type="submit" class="btn btn-success btn-sm rounded-3 font-bold">Discharge / Complete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+</body>
+</html>

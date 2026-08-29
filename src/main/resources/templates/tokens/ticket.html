@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Token Ticket')}"></head>
+<body class="bg-slate-100">
+
+<nav th:replace="~{fragments/layout :: header}"></nav>
+
+<div class="container py-5">
+    <div class="digital-ticket p-5 text-center shadow-2xl max-w-md mx-auto">
+        
+        <div class="text-xs font-bold text-primary border-bottom pb-2 mb-3">
+            <i class="fa-solid fa-hospital me-1"></i> MedFlow Hospital Queue System
+        </div>
+
+        <div class="py-2">
+            <span class="text-muted text-uppercase tracking-wider text-xs font-bold d-block">YOUR TOKEN NUMBER</span>
+            <span class="display-2 font-black text-primary tracking-wider" th:text="${token.tokenNumber}">G025</span>
+        </div>
+
+        <div class="space-y-1 text-xs text-dark mb-4">
+            <h4 class="font-black text-dark m-0" th:text="${token.patient.fullName}">Patient Name</h4>
+            <div th:text="'Department: ' + ${token.department.name} + ' (Room ' + ${token.department.roomBlock} + ')'">Dept</div>
+            <div th:text="'Priority: ' + ${token.priority}">Priority</div>
+            <div class="text-warning font-bold mt-2" th:text="'Estimated Waiting Time: ' + ${token.estimatedWaitMinutes} + ' min'">Wait</div>
+        </div>
+
+        <div class="pt-3 border-top d-flex justify-content-center gap-2">
+            <button onclick="window.print()" class="btn btn-primary font-bold btn-sm rounded-3"><i class="fa-solid fa-print me-1"></i> Print Ticket</button>
+            <a href="/tokens" class="btn btn-secondary font-bold btn-sm rounded-3">Back to Queues</a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

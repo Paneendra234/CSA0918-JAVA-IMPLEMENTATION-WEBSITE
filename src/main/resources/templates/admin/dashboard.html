@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin Dashboard')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: header}"></nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar Navigation -->
+        <div class="col-md-3 col-lg-2 px-0">
+            <div th:replace="~{fragments/layout :: sidebar('dashboard')}"></div>
+        </div>
+
+        <!-- Main Workspace View -->
+        <main class="col-md-9 col-lg-10 p-4">
+            
+            <!-- Banner Header -->
+            <div class="p-4 rounded-4 bg-dark text-white mb-4 shadow-sm">
+                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+                    <div>
+                        <span class="badge bg-primary bg-opacity-20 text-primary border border-primary border-opacity-30 rounded-pill px-3 py-1 text-xs font-bold mb-2">
+                            <i class="fa-solid fa-chart-line me-1"></i> Executive Command
+                        </span>
+                        <h2 class="font-black font-heading m-0">Admin Executive Overview</h2>
+                        <p class="text-secondary text-xs mt-1 mb-0">Real-time clinical throughputs, emergency alerts, department queues, and bed capacity.</p>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <a href="/tokens/generate" class="btn btn-primary btn-sm font-bold rounded-3 px-3">
+                            <i class="fa-solid fa-ticket me-1"></i> Issue Token
+                        </a>
+                        <a href="/emergency/register" class="btn btn-danger btn-sm font-bold rounded-3 px-3 pulse-emergency">
+                            <i class="fa-solid fa-truck-medical me-1"></i> New Emergency
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8 Stat Metric Cards Grid -->
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-lg-3">
+                    <div class="card border-0 shadow-sm rounded-4 p-3">
+                        <span class="text-muted text-xs font-bold text-uppercase d-block">Total Patients</span>
+                        <h3 class="font-black text-primary mt-1 mb-0" th:text="${totalPatients}">0</h3>
+                        <span class="text-success text-[11px] font-semibold"><i class="fa-solid fa-arrow-trend-up"></i> Registered</span>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="card border-0 shadow-sm rounded-4 p-3">
+                        <span class="text-muted text-xs font-bold text-uppercase d-block">Appointments</span>
+                        <h3 class="font-black text-purple-600 mt-1 mb-0" th:text="${todayAppointments}">0</h3>
+                        <span class="text-info text-[11px] font-semibold"><i class="fa-solid fa-calendar-check"></i> Today</span>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="card border-0 shadow-sm rounded-4 p-3">
+                        <span class="text-muted text-xs font-bold text-uppercase d-block">Waiting Queue</span>
+                        <h3 class="font-black text-warning mt-1 mb-0" th:text="${waitingPatients}">0</h3>
+                        <span class="text-warning text-[11px] font-semibold"><i class="fa-solid fa-hourglass-half"></i> Pending</span>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="card border-0 shadow-sm rounded-4 p-3">
+                        <span class="text-muted text-xs font-bold text-uppercase d-block">Active Tokens</span>
+                        <h3 class="font-black text-info mt-1 mb-0" th:text="${activeTokens}">0</h3>
+                        <span class="text-info text-[11px] font-semibold"><i class="fa-solid fa-ticket"></i> In pipeline</span>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="card border-0 shadow-sm rounded-4 p-3">
+                        <span class="text-muted text-xs font-bold text-uppercase d-block">Emergency Cases</span>
+                        <h3 class="font-black text-danger mt-1 mb-0" th:text="${emergencyCases}">0</h3>
+                        <span class="text-danger text-[11px] font-semibold"><i class="fa-solid fa-triangle-exclamation"></i> Active cases</span>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="card border-0 shadow-sm rounded-4 p-3">
+                        <span class="text-muted text-xs font-bold text-uppercase d-block">Available Beds</span>
+                        <h3 class="font-black text-success mt-1 mb-0" th:text="${availableBeds}">0</h3>
+                        <span class="text-success text-[11px] font-semibold"><i class="fa-solid fa-bed"></i> Ready</span>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="card border-0 shadow-sm rounded-4 p-3">
+                        <span class="text-muted text-xs font-bold text-uppercase d-block">Active Doctors</span>
+                        <h3 class="font-black text-dark mt-1 mb-0" th:text="${availableDoctors}">0</h3>
+                        <span class="text-secondary text-[11px] font-semibold"><i class="fa-solid fa-user-doctor"></i> On shift</span>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="card border-0 shadow-sm rounded-4 p-3">
+                        <span class="text-muted text-xs font-bold text-uppercase d-block">Consultations</span>
+                        <h3 class="font-black text-indigo mt-1 mb-0" th:text="${completedConsultations}">0</h3>
+                        <span class="text-indigo text-[11px] font-semibold"><i class="fa-solid fa-circle-check"></i> Completed</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Audit Stream & Department Snapshot -->
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <div class="card border-0 shadow-sm rounded-4 p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="font-bold font-heading m-0"><i class="fa-solid fa-shield-halved text-primary me-2"></i> Security Audit Log Stream</h5>
+                            <a href="/audit-logs" class="text-xs text-primary font-bold">View All Logs</a>
+                        </div>
+                        <div class="list-group list-group-flush text-xs">
+                            <div th:each="log : ${auditLogs}" class="list-group-item px-0 py-2 d-flex justify-content-between align-items-center border-bottom">
+                                <div>
+                                    <strong class="text-dark" th:text="${log.action}">Action</strong>
+                                    <div class="text-muted text-[11px]" th:text="${log.recordDescription}">Record</div>
+                                </div>
+                                <span class="text-muted font-mono text-[10px]" th:text="${#temporals.format(log.timestamp, 'dd-MM-yyyy HH:mm')}">Time</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="card border-0 shadow-sm rounded-4 p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="font-bold font-heading m-0"><i class="fa-solid fa-truck-medical text-danger me-2"></i> Critical Emergencies</h5>
+                            <a href="/emergency/dashboard" class="text-xs text-danger font-bold">Control Center</a>
+                        </div>
+                        <div class="space-y-2">
+                            <div th:each="emg : ${emergencies}" class="p-3 rounded-3 border border-danger border-opacity-30 bg-danger bg-opacity-10 d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong class="text-dark text-xs" th:text="${emg.emergencyNumber} + ' — ' + ${emg.patientName}">Case</strong>
+                                    <div class="text-muted text-[11px]" th:text="'Priority: ' + ${emg.priority} + ' | Stage: ' + ${emg.stage}">Info</div>
+                                </div>
+                                <span class="badge badge-critical" th:text="${emg.priority}">CRITICAL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+</body>
+</html>

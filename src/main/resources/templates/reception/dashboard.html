@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Reception Dashboard')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: header}"></nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-3 col-lg-2 px-0">
+            <div th:replace="~{fragments/layout :: sidebar('dashboard')}"></div>
+        </div>
+
+        <main class="col-md-9 col-lg-10 p-4">
+            
+            <div class="p-4 rounded-4 bg-info text-white mb-4 shadow-sm" style="background: linear-gradient(135deg, #0284c7 0%, #0f172a 100%);">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="badge bg-white text-info rounded-pill px-3 py-1 text-xs font-bold mb-2">
+                            <i class="fa-solid fa-headset me-1"></i> Reception Front Desk
+                        </span>
+                        <h2 class="font-black font-heading m-0">Patient Check-In & Token Issuance</h2>
+                        <p class="text-white text-opacity-80 text-xs mt-1 mb-0">Register new patients, issue digital queue tokens, and process arrivals.</p>
+                    </div>
+
+                    <a href="/patients/new" class="btn btn-light text-info font-black rounded-3 px-4 shadow-sm">
+                        <i class="fa-solid fa-user-plus me-1"></i> Register New Patient
+                    </a>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm rounded-4 p-4">
+                        <h5 class="font-bold font-heading text-dark mb-3"><i class="fa-solid fa-ticket text-info me-2"></i> Quick Token Generator</h5>
+                        
+                        <form th:action="@{/tokens/generate}" method="post">
+                            <div class="mb-3 text-xs">
+                                <label class="form-label font-bold text-uppercase">Patient</label>
+                                <select name="patientId" class="form-select rounded-3 text-xs" required>
+                                    <option th:each="p : ${patients}" th:value="${p.id}" th:text="${p.fullName} + ' (' + ${p.patientCode} + ')'"></option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3 text-xs">
+                                <label class="form-label font-bold text-uppercase">Department</label>
+                                <select name="departmentId" class="form-select rounded-3 text-xs" required>
+                                    <option th:each="d : ${departments}" th:value="${d.id}" th:text="${d.name}"></option>
+                                </select>
+                            </div>
+
+                            <input type="hidden" name="priority" value="Normal" />
+                            <input type="hidden" name="visitType" value="New Consultation" />
+
+                            <button type="submit" class="btn btn-info text-white font-extrabold w-100 py-2.5 rounded-3 shadow-sm">
+                                Issue Queue Token Ticket
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm rounded-4 p-4">
+                        <h5 class="font-bold font-heading text-dark mb-3"><i class="fa-solid fa-calendar-check text-purple-500 me-2"></i> Today's Appointments</h5>
+                        
+                        <div class="list-group list-group-flush text-xs">
+                            <div th:each="apt : ${appointments}" class="list-group-item px-0 py-2 d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong class="text-dark" th:text="${apt.patient.fullName}">Patient</strong>
+                                    <div class="text-muted" th:text="${apt.doctor.fullName} + ' (' + ${apt.department.name} + ')'">Doctor</div>
+                                </div>
+                                <a th:href="@{'/tokens/generate?patientId=' + ${apt.patient.id}}" class="btn btn-outline-primary btn-sm rounded-3 font-bold">Check In</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+</body>
+</html>
